@@ -118,6 +118,7 @@ export function Home() {
             <p className="mt-3 text-[17px] text-ink-2">{t.pricing.body}</p>
           </div>
           <PricingCards />
+          <ErpBanner />
         </div>
       </section>
 
@@ -477,5 +478,110 @@ export function AddonsPage() {
         </div>
       </section>
     </>
+  );
+}
+
+export function ErpPage() {
+  const { t, lang } = useLang();
+  const e = t.erp;
+  const cat = useCatalog();
+  const erp = cat?.products?.find((p) => p.slug === 'erp');
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const price = erp && <span dir="ltr">{money(erp.price_yearly, erp.currency).replace('.000', '')}</span>;
+  const Buy = ({ className }) => (erp ? <Link to={`/checkout/${erp.slug}?interval=yearly`} className={cx('btn btn-primary', className)}>{e.buy}</Link> : null);
+  return (
+    <>
+      <section className="bg-ink text-white overflow-hidden">
+        <div className="wrap pt-16 lg:pt-20">
+          <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
+            <div>
+              <h1 className="display text-[40px] sm:text-[58px] max-w-[16ch]">{erp ? pick(erp, 'name', lang) : e.title}</h1>
+              <p className="mt-5 text-[18px] text-white/75 max-w-[54ch] leading-relaxed">{e.lead}</p>
+            </div>
+            {erp && (
+              <div className="lg:justify-self-end">
+                <p className="text-white/60 text-[13px]">{e.yearly}</p>
+                <p className="text-[44px] font-extrabold tnum leading-tight">{price} <span className="text-[18px] font-semibold text-white/60">{e.perYear}</span></p>
+                <div className="mt-4 flex flex-wrap gap-3"><Buy /><a href="/#demo" className="btn bg-white/10 text-white hover:bg-white/20">{e.demo}</a></div>
+              </div>
+            )}
+          </div>
+          <div className="mt-12 -mb-24 sm:-mb-32"><Screen src="erp/dashboard" alt={e.shots[0].title} /></div>
+        </div>
+      </section>
+
+      <section className="pt-36 sm:pt-44 pb-16 border-b border-line">
+        <div className="wrap">
+          <h2 className="h2">{e.includes}</h2>
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {e.modules.map((m) => (
+              <div key={m.title} className="rounded-2xl bg-white border border-line p-6">
+                <span className="size-11 rounded-xl bg-sky grid place-items-center text-signal"><Icon name={m.icon} size={22} /></span>
+                <h3 className="mt-4 text-[19px] font-bold">{m.title}</h3>
+                <ul className="mt-3 grid gap-2">
+                  {m.items.map((x) => <li key={x} className="flex gap-2 items-start text-[14.5px] text-ink-2"><Icon name="check" size={17} className="text-signal mt-0.5 shrink-0" />{x}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="py-6">
+        {e.shots.slice(1).map((s, i) => (
+          <section key={s.img} className={cx('wrap py-14 lg:py-20 grid gap-10 lg:gap-16 items-center', i % 2 === 1 ? 'lg:grid-cols-[1.6fr_1fr]' : 'lg:grid-cols-[1fr_1.6fr]')}>
+            <div className={cx(i % 2 === 1 && 'lg:order-2')}>
+              <h2 className="h2">{s.title}</h2>
+              <p className="mt-4 text-[17px] text-ink-2 leading-relaxed max-w-[44ch]">{s.body}</p>
+            </div>
+            <Screen src={`erp/${s.img}`} alt={s.title} />
+          </section>
+        ))}
+      </div>
+
+      <section className="bg-white border-y border-line py-20">
+        <div className="wrap">
+          <h2 className="h2">{e.how}</h2>
+          <ol className="mt-10 grid md:grid-cols-3 gap-6">
+            {e.steps.map((s, i) => (
+              <li key={s} className="relative rounded-2xl border border-line p-6 pt-8">
+                <span className="absolute -top-4 start-6 h-9 w-9 rounded-full bg-signal text-white grid place-items-center font-bold tnum">{i + 1}</span>
+                <p className="text-[17px] font-semibold leading-snug">{s}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-ink text-white">
+        <div className="wrap py-16 flex flex-col sm:flex-row gap-6 sm:items-center justify-between">
+          <div>
+            <h2 className="display text-[30px] sm:text-[38px]">{erp ? pick(erp, 'name', lang) : e.title} {erp && <span className="text-[#8fb8ff]">· {price} {e.perYear}</span>}</h2>
+            <p className="mt-2 text-white/60 text-[14px] max-w-[60ch]">{e.note}</p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0"><Buy /><a href="/#demo" className="btn bg-white/10 text-white hover:bg-white/20">{e.demo}</a></div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/** Under the POS plans: the full ERP, with its own page. */
+function ErpBanner() {
+  const { t, lang } = useLang();
+  const cat = useCatalog();
+  const erp = cat?.products?.find((p) => p.slug === 'erp');
+  if (!erp) return null;
+  return (
+    <div className="mt-8 mx-auto max-w-[860px] rounded-2xl bg-ink text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 justify-between">
+      <div>
+        <p className="text-[20px] font-bold">{pick(erp, 'name', lang)} · <span dir="ltr">{money(erp.price_yearly, erp.currency).replace('.000', '')}</span> <span className="text-white/60 text-[15px] font-medium">{t.erp.perYear}</span></p>
+        <p className="mt-1 text-white/70 text-[15px] max-w-[62ch]">{pick(erp, 'tagline', lang)}</p>
+      </div>
+      <div className="flex flex-wrap gap-3 shrink-0">
+        <Link to="/erp" className="btn bg-white/10 text-white hover:bg-white/20">{lang === 'ar' ? 'تعرّف على النظام' : 'See the ERP'}</Link>
+        <Link to={`/checkout/${erp.slug}?interval=yearly`} className="btn btn-primary">{t.erp.buy}</Link>
+      </div>
+    </div>
   );
 }

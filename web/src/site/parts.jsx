@@ -21,7 +21,7 @@ const waLink = (num, text) => `https://wa.me/${num}${text ? `?text=${encodeURICo
 export function Header() {
   const { t, lang, setLang } = useLang();
   const [open, setOpen] = useState(false);
-  const links = [['/#solutions', t.nav.modules], ['/features', t.nav.features], ['/add-ons', t.nav.addons], ['/android', t.nav.android], ['/#pricing', t.nav.pricing], ['/#faq', t.nav.faq]];
+  const links = [['/#solutions', t.nav.modules], ['/features', t.nav.features], ['/add-ons', t.nav.addons], ['/erp', t.nav.erp], ['/android', t.nav.android], ['/#pricing', t.nav.pricing], ['/#faq', t.nav.faq]];
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
       <div className="wrap h-[68px] flex items-center gap-6">
@@ -62,6 +62,7 @@ export function Footer() {
             <li><a href="/#solutions" className="hover:text-ink">{t.nav.modules}</a></li>
             <li><Link to="/features" className="hover:text-ink">{t.nav.features}</Link></li>
             <li><Link to="/add-ons" className="hover:text-ink">{t.nav.addons}</Link></li>
+            <li><Link to="/erp" className="hover:text-ink">{t.nav.erp}</Link></li>
             <li><Link to="/android" className="hover:text-ink">{t.nav.android}</Link></li>
             <li><a href="/#pricing" className="hover:text-ink">{t.nav.pricing}</a></li>
             <li><a href="/#faq" className="hover:text-ink">{t.nav.faq}</a></li>
@@ -137,7 +138,7 @@ export function PricingCards({ compact = false }) {
   const { t, lang } = useLang();
   const cat = useCatalog();
   const nav = useNavigate();
-  const plans = (cat?.products || []).filter((p) => p.kind === 'plan');
+  const plans = (cat?.products || []).filter((p) => p.kind === 'plan' && p.slug !== 'erp'); // the ERP has its own page
   const hasMonthly = plans.some((p) => p.price_monthly != null);
   const hasYearly = plans.some((p) => p.price_yearly != null);
   const [chosen, setInterval] = useState('yearly');

@@ -1,6 +1,6 @@
 // Website text, English and Arabic. Prices and plan features come from the admin panel.
 const en = {
-  nav: { modules: 'Solutions', features: 'Features', addons: 'Add-ons', android: 'Android POS', pricing: 'Pricing', faq: 'FAQ', demo: 'Request a demo', other: 'العربية' },
+  nav: { modules: 'Solutions', features: 'Features', addons: 'Add-ons', erp: 'ERP', android: 'Android POS', pricing: 'Pricing', faq: 'FAQ', demo: 'Request a demo', other: 'العربية' },
   hero: {
     title: 'The point of sale that keeps up with your store',
     body: 'Naqdi X runs your counter, stock, customers and reports in one place. Built for shops, supermarkets and chains in Kuwait and the Gulf, in Arabic and English.',
@@ -67,6 +67,27 @@ const en = {
     ],
     cta: 'Want an add-on for your store?', ctaBtn: 'Talk to us',
   },
+  erp: {
+    title: 'Naqdi X ERP',
+    lead: 'Point of sale, sales, inventory, manufacturing and accounting in one system, for every branch of your business.',
+    perYear: '/ year', yearly: 'Yearly subscription', buy: 'Subscribe to the ERP', demo: 'Request a demo',
+    includes: 'Everything in one subscription',
+    modules: [
+      { icon: 'register', title: 'Point of sale', items: ['Orders, pending and canceled orders', 'Refunds, returns and refunded orders', 'Balance statement and receipt vouchers', 'Gifts, sales people and targets', 'Consolidated invoices'] },
+      { icon: 'chart', title: 'Sales', items: ['Sales invoices and recurring invoices', 'Clients and client movement', 'Warranty and exchange', 'Booked items and delivery schedule', 'Discount codes and POS back office'] },
+      { icon: 'box', title: 'Inventory', items: ['Inventory items and units', 'Stock transfers between branches', 'Purchase orders, bills and suppliers', 'Manufacture items and manufacturers', 'Damages, item movement and stock reports'] },
+      { icon: 'card', title: 'Accounting', items: ['Chart of accounts and general ledger', 'Journal entries and vouchers', 'Income and expense transactions', 'Online payment transactions', 'Cash control and cost centers'] },
+    ],
+    shots: [
+      { img: 'dashboard', title: 'Your business at a glance', body: 'Customers, invoices, total sales and profit and loss, with weekly sales and sales by branch.' },
+      { img: 'quick-access', title: 'Everything one click away', body: 'Quick Access puts every sales, inventory and accounting screen on one page.' },
+      { img: 'pos', title: 'Point of sale, fully connected', body: 'Orders, returns, receipts and client balances flow straight into sales, stock and accounts.' },
+      { img: 'accounting', title: 'Real accounting, built in', body: 'Chart of accounts, journal entries, general ledger, vouchers, cash control and cost centers.' },
+      { img: 'sales', title: 'Sales beyond the counter', body: 'Invoices, recurring billing, warranty and exchange, delivery schedules and discount codes.' },
+    ],
+    how: 'How it works', steps: ['Subscribe online by card or PayPal', 'Our team sets up your company, branches and chart of accounts', 'We import your items and train your staff, then you go live'],
+    note: 'Yearly price in KWD, including updates and support. Card and PayPal payments are charged in USD at the current rate.',
+  },
   android: {
     title: 'POS Application for Android',
     lead: 'Turn an Android handheld or tablet into a full point of sale. One payment, no monthly fee.',
@@ -128,7 +149,7 @@ const en = {
 };
 
 const ar = {
-  nav: { modules: 'الحلول', features: 'المزايا', addons: 'الإضافات', android: 'تطبيق أندرويد', pricing: 'الأسعار', faq: 'الأسئلة', demo: 'اطلب عرضاً تجريبياً', other: 'English' },
+  nav: { modules: 'الحلول', features: 'المزايا', addons: 'الإضافات', erp: 'ERP', android: 'تطبيق أندرويد', pricing: 'الأسعار', faq: 'الأسئلة', demo: 'اطلب عرضاً تجريبياً', other: 'English' },
   hero: {
     title: 'نقطة بيع تواكب متجرك',
     body: 'نقدي إكس يدير الكاشير والمخزون والعملاء والتقارير في مكان واحد. مصمم للمحلات والسوبرماركت والسلاسل في الكويت والخليج، بالعربية والإنجليزية.',
@@ -194,6 +215,27 @@ const ar = {
       ['users', 'المستخدمين', 'حسابات الموظفين بالأدوار والصلاحيات.'],
     ],
     cta: 'تريد إضافة لمتجرك؟', ctaBtn: 'تواصل معنا',
+  },
+  erp: {
+    title: 'نظام نقدي إكس ERP',
+    lead: 'نقاط البيع والمبيعات والمخزون والتصنيع والمحاسبة في نظام واحد، لكل فروع أعمالك.',
+    perYear: '/ سنوياً', yearly: 'اشتراك سنوي', buy: 'اشترك في نظام ERP', demo: 'اطلب عرضاً تجريبياً',
+    includes: 'كل شيء في اشتراك واحد',
+    modules: [
+      { icon: 'register', title: 'نقاط البيع', items: ['الطلبات والطلبات المعلقة والملغاة', 'الاسترداد والمرتجعات والطلبات المستردة', 'كشف الرصيد وسندات القبض', 'الهدايا ومندوبي المبيعات والأهداف', 'الفواتير المجمعة'] },
+      { icon: 'chart', title: 'المبيعات', items: ['فواتير المبيعات والفواتير المتكررة', 'العملاء وحركة العملاء', 'الضمان والاستبدال', 'الأصناف المحجوزة وجدول التوصيل', 'أكواد الخصم والمكتب الخلفي لنقاط البيع'] },
+      { icon: 'box', title: 'المخزون', items: ['الأصناف والوحدات', 'تحويل المخزون بين الفروع', 'أوامر وفواتير الشراء والموردين', 'أصناف التصنيع والمصنعين', 'التالف وحركة الأصناف وتقارير المخزون'] },
+      { icon: 'card', title: 'المحاسبة', items: ['دليل الحسابات ودفتر الأستاذ العام', 'القيود اليومية والسندات', 'حركات الإيرادات والمصروفات', 'حركات الدفع الإلكتروني', 'التحكم بالنقد ومراكز التكلفة'] },
+    ],
+    shots: [
+      { img: 'dashboard', title: 'أعمالك في نظرة واحدة', body: 'العملاء والفواتير وإجمالي المبيعات والأرباح والخسائر، مع المبيعات الأسبوعية والمبيعات حسب الفرع.' },
+      { img: 'quick-access', title: 'كل شيء بنقرة واحدة', body: 'الوصول السريع يجمع كل شاشات المبيعات والمخزون والمحاسبة في صفحة واحدة.' },
+      { img: 'pos', title: 'نقاط بيع متصلة بالكامل', body: 'الطلبات والمرتجعات والإيصالات وأرصدة العملاء تنتقل مباشرة إلى المبيعات والمخزون والحسابات.' },
+      { img: 'accounting', title: 'محاسبة حقيقية مدمجة', body: 'دليل الحسابات والقيود اليومية ودفتر الأستاذ والسندات والتحكم بالنقد ومراكز التكلفة.' },
+      { img: 'sales', title: 'مبيعات تتجاوز نقطة البيع', body: 'الفواتير والفوترة المتكررة والضمان والاستبدال وجداول التوصيل وأكواد الخصم.' },
+    ],
+    how: 'كيف يعمل', steps: ['اشترك إلكترونياً بالبطاقة أو PayPal', 'يجهّز فريقنا شركتك وفروعك ودليل الحسابات', 'نستورد أصنافك وندرّب موظفيك ثم تبدأ العمل'],
+    note: 'السعر سنوي بالدينار الكويتي ويشمل التحديثات والدعم. تُحصّل مدفوعات البطاقة وPayPal بالدولار حسب السعر الحالي.',
   },
   android: {
     title: 'تطبيق نقاط البيع على أندرويد',

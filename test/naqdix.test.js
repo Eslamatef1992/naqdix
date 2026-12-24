@@ -60,9 +60,12 @@ let appOrder;
 test('catalogue lists the plans and the Android app', async () => {
   const r = await call('GET', '/api/catalog');
   assert.equal(r.status, 200);
-  assert.deepEqual(r.data.products.map((p) => p.slug), ['single-branch', 'multi-branch', 'android-pos']);
+  assert.deepEqual(r.data.products.map((p) => p.slug), ['single-branch', 'multi-branch', 'erp', 'android-pos']);
   assert.deepEqual(r.data.paymentMethods, ['card', 'paypal']);
-  assert.equal(r.data.products[2].price_once, 145);
+  assert.equal(r.data.products[3].price_once, 145);
+  const erp = r.data.products[2];
+  assert.deepEqual([erp.kind, erp.price_yearly, erp.price_monthly], ['plan', 350, null]);
+  assert.equal(erp.features.ar.length, erp.features.en.length);
   assert.deepEqual([r.data.products[0].price_yearly, r.data.products[0].price_monthly], [65, null]);
   assert.deepEqual([r.data.products[1].price_yearly, r.data.products[1].price_monthly], [109, null]);
   assert.equal(r.data.products[1].highlighted, true);
@@ -271,4 +274,18 @@ test('emails: welcome with receipt, and a separate serial key email for the app'
   const ar = await customerEmails({ ...order, lang: 'ar' }, license);
   assert.match(ar[1].html, /dir="rtl"/);
   assert.equal((await customerEmails({ ...order, kind: 'plan', interval: 'yearly', period_end: Date.now() + 864e5 * 365 }, null)).length, 1, 'plans get only the welcome email');
+});
+
+test('the ERP is bought yearly for 350 KWD and becomes a POS subscriber for a year', async () => {
+  const r = await call('POST', '/api/checkout', { product: 'erp', interval: 'yearly', method: 'card', ...customer, email: 'erp@ali.test' });
+  assert.equal(r.status, 201);
+  assert.equal(orders.get(new URL(r.data.url).searchParams.get('token')).purchase_units[0].amount.value, '1141.00'); // 350 × 3.26
+  const row = await db('orders').where({ token: r.data.token }).first();
+  assert.deepEqual([row.interval, +row.amount, row.kind], ['yearly', 350, 'plan']);
+  await call('GET', `/api/paypal/return?token=${approve(r.data.url)}`);
+  const o = (await call('GET', `/api/orders/${r.data.token}`)).data;
+  assert.equal(o.status, 'paid');
+  const sub = await db('pos_subscribers').where({ order_id: row.id }).first();
+  assert.equal(sub.package, 'Naqdi X ERP');
+  assert.ok(+sub.end_date - Date.now() > 364 * 86400_000);
 });
